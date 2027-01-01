@@ -21,6 +21,14 @@
   })
     .then(resp => resp.json())
     .then(result => {
+      
+      // new: naya object banao.
+      // DOMParser(): browser ka tool jo HTML text ko document mein badalta hai.
+      // parseFromString: "string se parse karo", yani text padhkar document banao.
+      // result.sections: result ke andar ka sections wala hissa.
+      // ['cart-drawer']: usme se cart drawer ka HTML text. Naam mein - hai, isliye dot ki jagah bracket.
+      // 'text/html': batata hai ki text HTML hai.
+
       const html = new DOMParser().parseFromString(result.sections['cart-drawer'], 'text/html');
       const oldDrawer = document.querySelector('cart-drawer');
       const newDrawer = html.querySelector('cart-drawer');
