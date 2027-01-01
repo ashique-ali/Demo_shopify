@@ -37,13 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // infinite scrolling 
 
-  document.addEventListener("DOMContentLoaded", function() {
-    var endlessScroll = new Ajaxinate({
-      method: 'scroll', 
-      container: '#product-grid',
-      pagination: '#AjaxinatePagination'
-    });
-  });
+  // document.addEventListener("DOMContentLoaded", function() {
+  //   var endlessScroll = new Ajaxinate({
+  //     method: 'scroll', 
+  //     container: '#product-grid',
+  //     pagination: '#AjaxinatePagination'
+  //   });
+  // });
 
 
   
