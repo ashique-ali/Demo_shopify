@@ -76,6 +76,7 @@ document.addEventListener('click', async function (evt) {
   }
 
   // sirf galat code par message
+  
   const applied = (result.discount_codes || []).some(d => d.applicable && d.code.toLowerCase() === code.toLowerCase());
   if (!applied) {
     const newMessage = document.querySelector('#discount_message');
