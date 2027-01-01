@@ -1,3 +1,7 @@
+.cart-item__totals.right {
+  display : none;
+}
+
 .drawer {
   position: fixed;
   z-index: 1000;
