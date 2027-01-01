@@ -1,5 +1,5 @@
 .cart-item__totals.right {
-  display : none;
+  display : none !important;
 }
 
 .drawer {
