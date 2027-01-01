@@ -1,23 +1,23 @@
-document.body.addEventListener('click', function (evt) {
-  if (evt.target.id !== 'apply_discount_btn') return;
-  const code = document.querySelector('#discount_code_').value.trim();
-  const message = document.querySelector('[id^="discount_message_"]');
+  let applybtn = document.querySelector('#apply_discount_btn');
+  applybtn.addEventListener('click', function () {
+    const code = document.querySelector('#discount_code_').value.trim();
+    const message = document.querySelector('[id^="discount_message_"]');
 
-  if (!code) {
-    message.textContent = 'Please enter a discount code.';
-    message.style.color = 'red';
-    return;
-  }
+    if (!code) {
+      message.textContent = 'Please enter a discount code.';
+      message.style.color = 'red';
+      return;
+    }
 
-  fetch(window.Shopify.routes.root + 'cart/update.js', {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      discount: code,
-      sections: ["cart-drawer"]
-    }),
+    fetch(window.Shopify.routes.root + 'cart/update.js', {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        discount: code,
+        sections: ["cart-drawer"]
+      }),
   })
     .then(resp => resp.json())
     .then(result => {
