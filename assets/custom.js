@@ -1,7 +1,7 @@
   let applybtn = document.querySelector('#apply_discount_btn');
   applybtn.addEventListener('click', function () {
     const code = document.querySelector('#discount_code_').value.trim();
-    const message = document.querySelector("discount_message_");
+    const message = document.querySelector('#discount_message_');
 
     if (!code) {
       message.textContent = 'Please enter a discount code.';
