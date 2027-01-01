@@ -42,7 +42,6 @@
 
 document.addEventListener('click', async function (evt) {
   if (evt.target.id !== 'apply_discount_btn') return;
-
   const code = document.querySelector('#discount_code_').value.trim();
   const message = document.querySelector('[id^="discount_message_"]');
 
@@ -56,7 +55,6 @@ document.addEventListener('click', async function (evt) {
   const cart = await fetch(window.Shopify.routes.root + 'cart.js').then(resp => resp.json());
   console.log("cartcart", cart);
   const oldCodes = (cart.discount_codes || []).filter(d => d.applicable).map(d => d.code);
-
   const result = await fetch(window.Shopify.routes.root + 'cart/update.js', {
     method: "POST",
     headers: {
@@ -67,7 +65,6 @@ document.addEventListener('click', async function (evt) {
       sections: ["cart-drawer"]
     }),
   }).then(resp => resp.json());
-
   const html = new DOMParser().parseFromString(result.sections['cart-drawer'], 'text/html');
   const oldDrawer = document.querySelector('cart-drawer');
   const newDrawer = html.querySelector('cart-drawer');
@@ -76,7 +73,7 @@ document.addEventListener('click', async function (evt) {
   }
 
   // sirf galat code par message
-  
+
   const applied = (result.discount_codes || []).some(d => d.applicable && d.code.toLowerCase() === code.toLowerCase());
   if (!applied) {
     const newMessage = document.querySelector('#discount_message');
