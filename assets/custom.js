@@ -1,5 +1,5 @@
 document.body.addEventListener('click', function (evt) {
-  // if (evt.target.id !== 'apply_discount_btn') return;
+  if (evt.target.id !== 'apply_discount_btn') return;
 
   const code = document.querySelector('#discount_code_').value.trim();
   const message = document.querySelector('[id^="discount_message_"]');
