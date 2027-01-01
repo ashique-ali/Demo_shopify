@@ -36,14 +36,14 @@
         oldDrawer.innerHTML = newDrawer.innerHTML;
       }
 
-    message.textContent = 'Coupon applied successfully!';
-    message.style.color = 'green';
+      const newMessage = document.querySelector('#discount_message_');
+      const applied = (result.discount_codes || []).some(d => d.applicable && d.code.toLowerCase() === code.toLowerCase());
 
-    // NEW: 3 second baad success message hide
-    setTimeout(() => {
-      if (message.style.color === 'green') message.textContent = '';
-    }, 3000);
-
+      newMessage.textContent = applied ? 'Coupon applied successfully!' : 'Invalid for this product';
+      newMessage.style.color = applied ? 'green' : 'red';
+      setTimeout(() => {
+        if (applied) newMessage.textContent = '';
+      }, 3000);
     });
 });
 
