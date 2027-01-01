@@ -35,6 +35,15 @@
       if (oldDrawer && newDrawer) {
         oldDrawer.innerHTML = newDrawer.innerHTML;
       }
+
+    message.textContent = 'Coupon applied successfully!';
+    message.style.color = 'green';
+
+    // NEW: 3 second baad success message hide
+    setTimeout(() => {
+      if (message.style.color === 'green') message.textContent = '';
+    }, 3000);
+
     });
 });
 
