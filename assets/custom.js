@@ -1,7 +1,7 @@
   let applybtn = document.querySelector('#apply_discount_btn');
   applybtn.addEventListener('click', function () {
     const code = document.querySelector('#discount_code_').value.trim();
-    const message = document.querySelector('[id^="discount_message_"]');
+    const message = document.querySelector("discount_message_");
 
     if (!code) {
       message.textContent = 'Please enter a discount code.';
@@ -21,7 +21,7 @@
   })
     .then(resp => resp.json())
     .then(result => {
-      
+
       // new: naya object banao.
       // DOMParser(): browser ka tool jo HTML text ko document mein badalta hai.
       // parseFromString: "string se parse karo", yani text padhkar document banao.
