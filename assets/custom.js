@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const code = codeInput.value.trim();
       if (!code) {
         message.textContent = 'Please enter a discount code.';
-        message.style.color = 'red';
+        message.style.color = 'blue';
         return;
       }
 
