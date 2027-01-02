@@ -8,7 +8,6 @@
 {% assign percent = 0 %}
 
 {% if cart_price < gift1 %}
-
   {% assign next_target = gift1 %}
   {% assign remaining = next_target | minus: cart_price %}
 
@@ -17,7 +16,6 @@
   {% assign percent = cart_price | times: 100 | divided_by: gift1 %}
 
 {% elsif cart_price < gift2 %}
-
   {% assign next_target = gift2 %}
   {% assign remaining = next_target | minus: cart_price %}
 
@@ -26,7 +24,6 @@
   {% assign percent = cart_price | times: 100 | divided_by: gift2 %}
 
 {% elsif cart_price < gift3 %}
-
   {% assign next_target = gift3 %}
   {% assign remaining = next_target | minus: cart_price %}
 
@@ -35,10 +32,8 @@
   {% assign percent = cart_price | times: 100 | divided_by: gift3 %}
 
 {% else %}
-
   {% assign message = '🎉 You have unlocked all rewards!!' %}
   {% assign percent = 100 %}
-
 {% endif %}
 
 {% if cart.total_price > 0 %}
