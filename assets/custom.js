@@ -55,6 +55,7 @@ document.addEventListener('click', async function (evt) {
   const cart = await fetch(window.Shopify.routes.root + 'cart.js').then(resp => resp.json());
   console.log("cartcart", cart);
   const oldCodes = (cart.discount_codes || []).filter(d => d.applicable).map(d => d.code);
+  
   const result = await fetch(window.Shopify.routes.root + 'cart/update.js', {
     method: "POST",
     headers: {
