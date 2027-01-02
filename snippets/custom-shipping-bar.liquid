@@ -1,4 +1,4 @@
-{% assign cart_price = cart.total_price | divided_by: 100 %}
+{% comment %} {% assign cart_price = cart.total_price | divided_by: 100 %}
 {% assign gift1 = settings.gift_1 | plus: 0 %}
 {% assign gift2 = settings.gift_2 | plus: 0 %}
 {% assign gift3 = settings.gift_3 | plus: 0 %}
@@ -29,6 +29,40 @@
 {% else %}
   {% assign message = '🎉 You have unlocked all rewards!!' %}
   {% assign percent = 100 %}
+{% endif %} {% endcomment %}
+
+{% if cart_price < gift1 %}
+
+  {% assign next_target = gift1 %}
+  {% assign remaining = next_target | minus: cart_price %}
+
+  {% assign message = 'Add ₹' | append: remaining | append: ' more to unlock Free Gift 1 🎁' %}
+
+  {% assign percent = cart_price | times: 100 | divided_by: gift1 %}
+
+{% elsif cart_price < gift2 %}
+
+  {% assign next_target = gift2 %}
+  {% assign remaining = next_target | minus: cart_price %}
+
+  {% assign message = 'Add ₹' | append: remaining | append: ' more to unlock Free Gift 2 🎁🎁' %}
+
+  {% assign percent = cart_price | times: 100 | divided_by: gift2 %}
+
+{% elsif cart_price < gift3 %}
+
+  {% assign next_target = gift3 %}
+  {% assign remaining = next_target | minus: cart_price %}
+
+  {% assign message = 'Add ₹' | append: remaining | append: ' more to unlock Free Gift 3 🎁🎁🎁' %}
+
+  {% assign percent = cart_price | times: 100 | divided_by: gift3 %}
+
+{% else %}
+
+  {% assign message = '🎉 You have unlocked all rewards!!' %}
+  {% assign percent = 100 %}
+
 {% endif %}
 
 {% if cart.total_price > 0 %}
